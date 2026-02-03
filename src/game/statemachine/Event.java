@@ -1,0 +1,15 @@
+package game.statemachine;
+
+
+public enum Event {
+    GREENAPPLE_DRAWN,
+    ALL_REDAPPLES_CHOSEN,
+    APPLES_PRINTED,
+    APPLES_JUDGED,
+    PLAYER_REWARDED,
+    APPLES_DISCARDED,
+    NEW_REDAPPLES_DEALT,
+    NEW_JUDGE_SELECTED,
+    NO_WINNER,
+    HAS_WINNER,
+}
