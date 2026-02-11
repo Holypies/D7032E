@@ -2,7 +2,6 @@ package game;
 
 import game.parts.Card;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class Player {
@@ -17,7 +16,7 @@ public class Player {
         this.isJudge = false;
     }
 
-  
+
     public void addCard(Card card) {
         if (card != null) {
             hand.add(card);
@@ -35,8 +34,9 @@ public class Player {
         return null;
     }
 
+   
     public List<Card> getHand() {
-        return Collections.unmodifiableList(hand);
+        return hand;
     }
 
     public int getId() { return id; }

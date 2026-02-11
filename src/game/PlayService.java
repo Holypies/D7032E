@@ -58,7 +58,7 @@ public class PlayService {
     }
 
     public void chooseRedApples() {
-        playedApples.clear();
+     //   playedApples.clear();
 
         // Distribution Phase
         distributeHandsToPlayers();
@@ -193,7 +193,6 @@ public class PlayService {
         if (playerMediator.checkForWinner(winCondition)) {
             this.winner = playerMediator.getWinner(winCondition);
             this.hasWinner = true;
-            return;
         }
     }
 
@@ -212,8 +211,20 @@ public class PlayService {
         return hasWinner;
     }
 
+    public Card getCurrnetGreenCard(){
+        return currGreenApple;
+    }
 
     public Player getWinner() {
         return winner;
+    }
+    public List<PlayedCard> getPlayedApples(){
+        return playedApples;
+    }
+    public PlayedCard getRoundWinningCard(){
+        return roundWinningCard;
+    }
+    public void setRoundWinner(PlayedCard card){
+        this.roundWinningCard = card;
     }
 }

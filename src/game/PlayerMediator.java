@@ -14,9 +14,9 @@ public class PlayerMediator {
             players.add(new Player(i));
         }
         
-        // Default: Player 0 starts as judge
         if (!players.isEmpty()) {
-            players.get(0).setJudge(true);
+            int rand = (int)(Math.random() * players.size());
+            players.get(rand).setJudge(true);
         }
     }
 
@@ -45,11 +45,12 @@ public class PlayerMediator {
     public void rotateJudge() {
         for (int i = 0; i < players.size(); i++) {
             if (players.get(i).isJudge()) {
+
                 players.get(i).setJudge(false);
                 
                 int nextIndex = (i + 1) % players.size();
                 players.get(nextIndex).setJudge(true);
-                
+            
                 break; 
             }
         }

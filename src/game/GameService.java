@@ -94,8 +94,16 @@ public class GameService {
             this.winCondition = 7;
         } else if (totalPlayers == 6) {
             this.winCondition = 6;
+        } else if (totalPlayers == 7) {
+            this.winCondition = 5;
         } else {
-            this.winCondition = 5; // 7-8 players
+            this.winCondition = 4; //8+ players
         }
+    }
+    public PlayService getPlayService(){
+        return this.playService;
+    }
+    public int getWinCondition(){
+        return this.winCondition;
     }
 }

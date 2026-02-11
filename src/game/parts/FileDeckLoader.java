@@ -16,11 +16,12 @@ public class FileDeckLoader implements DeckLoader {
                 if (data.trim().isEmpty()) continue;
 
                 // Expected Format: [Title] - (Description)
+                // We split by " - " first
                 String[] parts = data.split(" - ");
 
                 if (parts.length >= 2) {
-                    String rawTitle = parts[0].trim();       
-                    String rawDesc = parts[1].trim();        
+                    String rawTitle = parts[0].trim();       // e.g., "[Absurd]"
+                    String rawDesc = parts[1].trim();        // e.g., "(ridiculous, senseless, foolish)"
 
                     // Clean the Title: Remove [ and ]
                     String title = rawTitle.replace("[", "").replace("]", "");

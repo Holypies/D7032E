@@ -34,20 +34,18 @@ public class ClientService {
         String serverCommand;
         while ((serverCommand = in.readLine()) != null) {
             
-            // 1. Handle Hand Data (The bug fix)
             if (serverCommand.startsWith("HAND::")) {
                 System.out.println("\n--- YOUR HAND ---");
                 String rawData = serverCommand.substring(6); // Remove "HAND::"
                 String[] cards = rawData.split("\\|");       // Split by pipe '|'
                 
                 for (String cardStr : cards) {
-                    // cardStr looks like "0=Absurd - (ridiculous)"
-                    // We replace the '=' with ') ' for a nice list like "0) Absurd..."
+        
                     System.out.println(cardStr.replace("=", ") "));
                 }
                 System.out.println("-----------------");
             
-            // 2. Handle Judge Selection Data
+            // Handle Judge Selection Data
             } else if (serverCommand.startsWith("JUDGING_POOL::")) {
                  System.out.println("\n--- JUDGING POOL ---");
                  String rawData = serverCommand.substring(14);

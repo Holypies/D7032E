@@ -104,14 +104,16 @@ public class PlayStateMachine {
             // Execute Action
             Command command = stateActions.get(currentState);
             if (command != null) {
+                // Pass 'this' so the command can queue the NEXT event
                 command.execute(this); 
             }
         } else {
-
+            // Handle error / ignore invalid events
              System.err.println("Invalid transition: " + currentState + " -> " + event);
         }
     }
     public void start() {
+        // Explicitly execute the command for the initial state (DRAW_GREENAPPLE)
         Command initialCommand = stateActions.get(currentState);
         if (initialCommand != null) {
             initialCommand.execute(this);

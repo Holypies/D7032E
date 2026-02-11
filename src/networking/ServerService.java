@@ -13,7 +13,7 @@ import game.parts.Card;
 public class ServerService {
     private ServerSocket serverSocket;
     private final ArrayList<ClientHandler> clients = new ArrayList<>();
-    private final Set<Integer> botIds = new HashSet<>(); 
+    private final Set<Integer> botIds = new HashSet<>(); // Track which IDs are bots
     private final ResponseCoordinator responseCoordinator;
     private boolean accepting = true;
 
@@ -51,6 +51,7 @@ public class ServerService {
         }
     }
 
+    // Stop waiting for humans and fill the rest with bots
     public void stopAcceptingAndFillBots(int totalSlots) {
         this.accepting = false;
         try {
@@ -77,12 +78,14 @@ public class ServerService {
         responseCoordinator.receiveResponse(clientId, message);
     }
 
+    // Send command and wait (Handles Bots Automatically)
     public Map<Integer, String> sendCommandAndAwait(String command, boolean waitForAll) {
         int totalPlayers = clients.size() + botIds.size();
         int count = waitForAll ? totalPlayers : 1; 
 
         responseCoordinator.prepareForResponses(count);
 
+        // Send to Humans
         broadcast(command);
         System.out.println("sent to humans");
         // Handle Bots 
@@ -97,13 +100,13 @@ public class ServerService {
     
     // Targeted request 
     public String askPlayer(int playerId, String prompt) {
-        // if bot
+        // If it's a bot, return "0" immediately without networking
         if (botIds.contains(playerId)) {
             
             return "0";
         }
 
-        // If human
+        // If human, proceed as normal
         responseCoordinator.prepareForResponses(1);
         sendMessageToClient(playerId, prompt);
         Map<Integer, String> result = responseCoordinator.waitForResponses();
@@ -117,18 +120,18 @@ public class ServerService {
     }
     
     public void sendMessageToClient(int clientId, String message) {
-        // Only send network messages to humans
+        // Only try to send network messages to actual humans
         if (clientId >= 0 && clientId < clients.size()) {
             clients.get(clientId).sendMessage(message);
         }
     }
 
-    // Returns total count 
+    // Returns total count (Humans + Bots)
     public int getPlayerCount() {
         return clients.size() + botIds.size();
     }
     
-
+    // Check purely for the lobby loop
     public int getConnectedHumanCount() {
         return clients.size();
     }
